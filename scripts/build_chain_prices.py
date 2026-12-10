@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""
+מחירים לפי רשת לשופולוגית, מקבצי "שקיפות מחירים" שהרשתות מפרסמות לפי חוק.
+
+רץ ב-GitHub Actions (לא בטלפון, ובלי שרת): מוריד בעזרת הספרייה הפתוחה il-supermarket-scraper
+את קבצי PriceFull של כמה סניפים בכל רשת, מחשב מחיר אחד לכל מוצר (החציון בין הסניפים),
+ושומר קובץ קטן לכל רשת ב-prices/<רשת>.json. האפליקציה מורידה רק את הקובץ של הרשת שנבחרה.
+
+  python build_chain_prices.py --chain HAZI_HINAM   # רשת אחת
+  python build_chain_prices.py --index              # בניית prices/index.json מכל הקבצים
+רשת שנכשלה לא מוחקת את הקובץ הקודם שלה.
+"""
+import argparse, datetime, gzip, io, json, re, statistics, sys, zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'prices'
+DUMPS = ROOT / 'dumps'
+STORES = 3          # כמה סניפים לכל רשת
+MAX_ITEMS = 25000
+
+# הרשתות שמוצגות באפליקציה (שם הסורק בספרייה → שם בעברית)
+CHAINS = {
+    'SHUFERSAL': 'שופרסל',
+    'RAMI_LEVY': 'רמי לוי',
+    'HAZI_HINAM': 'חצי חינם',
+    'YOHANANOF': 'יוחננוף',
+    'OSHER_AD': 'אושר עד',
+    'TIV_TAAM': 'טיב טעם',
+    'VICTORY_NEW_SOURCE': 'ויקטורי',
+    'YAYNO_BITAN_AND_CARREFOUR': 'יינות ביתן / קרפור',
+    'MAHSANI_ASHUK_NEW_SOURCE': 'מחסני השוק',
+    'KESHET': 'קשת טעמים',
+    'SUPER_YUDA': 'סופר יודה',
+    'FRESH_MARKET_AND_SUPER_DOSH': 'פרשמרקט',
+    'STOP_MARKET': 'סטופ מרקט',
+    'ZOL_VEBEGADOL': 'זול ובגדול',
+    'KING_STORE': 'קינג סטור',
+    'SHUK_AHIR': 'שוק העיר',
+    'NETIV_HASED': 'נתיב החסד',
+    'SALACH_DABACH': 'סאלח דבאח',
+}
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def unpack(raw: bytes) -> bytes:
+    if raw[:2] == b'\x1f\x8b':
+        return gzip.decompress(raw)
+    if raw[:2] == b'PK':
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            return z.read(z.namelist()[0])
+    return raw
+
+
+def parse_items(xml: bytes):
+    """(שם, מחיר, ברקוד) מכל קובץ PriceFull. התגיות שונות קצת בין הרשתות"""
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        try:
+            root = ET.fromstring(xml.decode('utf-16').encode('utf-8'))
+        except Exception:
+            return []
+    out = []
+    for it in root.iter():
+        if it.tag.lower() not in ('item', 'product'):
+            continue
+        f = {c.tag.lower(): (c.text or '').strip() for c in it}
+        name = f.get('itemname') or f.get('itemnm') or f.get('manufactureritemdescription') or ''
+        price = f.get('itemprice') or f.get('price') or ''
+        code = f.get('itemcode') or f.get('barcode') or ''
+        try:
+            p = float(price)
+        except ValueError:
+            continue
+        if name and 0 < p <= 3000:
+            out.append((name, p, code))
+    return out
+
+
+def clean_name(name: str) -> str:
+    return re.sub(r'\s+', ' ', name.replace('*', ' ').replace('"', '״')).strip()
+
+
+def download(chain: str) -> list:
+    """מוריד את קבצי PriceFull של הרשת. מחזיר את רשימת הקבצים שירדו"""
+    from il_supermarket_scarper.scrapper_runner import MainScrapperRunner
+    base = DUMPS / chain
+    runner = MainScrapperRunner(
+        enabled_scrapers=[chain], multiprocessing=1, timeout_in_seconds=600,
+        output_configuration={'output_mode': 'disk', 'base_storage_path': str(base)},
+        status_configuration={'database_type': 'json', 'base_path': str(DUMPS / f'status_{chain}')},
+    )
+    runner.run(limit=STORES, files_types=['PRICE_FULL_FILE'])
+    return [p for p in base.rglob('*') if p.is_file() and 'price' in p.name.lower()]
+
+
+def build_chain(chain: str):
+    files = download(chain)
+    log(f'{chain}: {len(files)} files')
+    by = {}  # ברקוד (או שם) → {name, prices}
+    for path in files:
+        try:
+            items = parse_items(unpack(path.read_bytes()))
+        except Exception as e:
+            log(f'  {path.name}: {e}')
+            continue
+        for name, price, code in items:
+            name = clean_name(name)
+            if len(name) < 2:
+                continue
+            key = code if code and len(code) >= 7 and not code.startswith('2') else name
+            e = by.setdefault(key, {'name': name, 'code': key if key != name else '', 'prices': []})
+            e['prices'].append(price)
+    if len(by) < 200:
+        log(f'{chain}: only {len(by)} products – keeping the previous file')
+        return
+    rows = sorted(by.values(), key=lambda e: -len(e['prices']))[:MAX_ITEMS]
+    items = sorted(([e['name'], round(statistics.median(e['prices']), 2), e['code']] for e in rows), key=lambda r: r[0])
+    OUT.mkdir(exist_ok=True)
+    (OUT / f'{chain}.json').write_text(json.dumps({
+        'id': chain, 'name': CHAINS.get(chain, chain), 'updated': datetime.date.today().isoformat(),
+        'stores': len(files), 'items': items,
+    }, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    log(f'{chain}: wrote {len(items)} products')
+
+
+def build_index():
+    chains = []
+    for chain, name in CHAINS.items():
+        f = OUT / f'{chain}.json'
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text(encoding='utf-8'))
+        chains.append({'id': chain, 'name': name, 'updated': d['updated'], 'count': len(d['items']), 'bytes': f.stat().st_size})
+    OUT.mkdir(exist_ok=True)
+    (OUT / 'index.json').write_text(json.dumps({'updated': datetime.date.today().isoformat(), 'chains': chains}, ensure_ascii=False, indent=1), encoding='utf-8')
+    log(f'index: {len(chains)} chains')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--chain')
+    ap.add_argument('--index', action='store_true')
+    ap.add_argument('--list', action='store_true')
+    a = ap.parse_args()
+    if a.list:
+        print(' '.join(CHAINS))
+    elif a.chain:
+        build_chain(a.chain)
+    elif a.index:
+        build_index()
