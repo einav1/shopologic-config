@@ -98,6 +98,26 @@ def download(chain: str) -> list:
     return [p for p in base.rglob('*') if p.is_file() and 'price' in p.name.lower()]
 
 
+CATALOG = json.loads((ROOT / 'scripts/catalog.json').read_text(encoding='utf-8'))['items']
+
+
+def matches(name: str, item) -> bool:
+    if any(x in name for x in item.get('exclude', [])):
+        return False
+    return all(any(alt in name for alt in group) for group in item['match'])
+
+
+def catalog_prices(rows) -> dict:
+    """מחיר לכל מוצר בקטלוג של האפליקציה (חלב 3%, ביצים L...): החציון של המוצרים המתאימים בטווח הסביר"""
+    out = {}
+    for item in CATALOG:
+        lo, hi = item.get('range', [0, 10**6])
+        ps = [p for name, p, _ in rows if lo <= p <= hi and matches(name, item)]
+        if ps:
+            out[item['id']] = round(statistics.median(ps), 2)
+    return out
+
+
 def build_chain(chain: str):
     files = download(chain)
     log(f'{chain}: {len(files)} files')
@@ -123,7 +143,7 @@ def build_chain(chain: str):
     OUT.mkdir(exist_ok=True)
     (OUT / f'{chain}.json').write_text(json.dumps({
         'id': chain, 'name': CHAINS.get(chain, chain), 'updated': datetime.date.today().isoformat(),
-        'stores': len(files), 'items': items,
+        'stores': len(files), 'catalog': catalog_prices(items), 'items': items,
     }, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     log(f'{chain}: wrote {len(items)} products')
 

@@ -1,0 +1,2675 @@
+{
+ "aisles": {
+  "dairy": "חלב וביצים",
+  "produce": "ירקות ופירות",
+  "bakery": "מאפים",
+  "meat": "עוף, בשר ומעדנייה",
+  "pantry": "מזווה וקפואים",
+  "drinks": "שתייה",
+  "sweets": "חטיפים ומתוקים",
+  "clean": "ניקיון וטיפוח",
+  "baby": "תינוקות וחיות"
+ },
+ "items": [
+  {
+   "id": "milk3",
+   "name": "חלב 3%",
+   "size": "1 ליטר קרטון",
+   "aisle": "dairy",
+   "icon": "milk",
+   "emoji": "🥛",
+   "match": [
+    [
+     "חלב"
+    ],
+    [
+     "3%"
+    ],
+    [
+     "1 ליטר",
+     "1ל",
+     "ליטר"
+    ]
+   ],
+   "exclude": [
+    "שוקו",
+    "סויה",
+    "שקדים",
+    "אבקה",
+    "מועשר",
+    "2 ליטר",
+    "קפה"
+   ],
+   "range": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "milk1",
+   "name": "חלב 1%",
+   "size": "1 ליטר",
+   "aisle": "dairy",
+   "icon": "milk",
+   "emoji": "🥛",
+   "match": [
+    [
+     "חלב"
+    ],
+    [
+     "1%"
+    ]
+   ],
+   "exclude": [
+    "שוקו",
+    "סויה",
+    "2 ליטר"
+   ],
+   "range": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "eggsL",
+   "name": "ביצים L",
+   "size": "12 יח׳",
+   "aisle": "dairy",
+   "icon": "eggs",
+   "emoji": "🥚",
+   "match": [
+    [
+     "ביצים",
+     "ביצה"
+    ],
+    [
+     "L",
+     "לארג",
+     "גדולות"
+    ]
+   ],
+   "exclude": [
+    "חופש",
+    "אורגני",
+    "30"
+   ],
+   "range": [
+    9,
+    25
+   ]
+  },
+  {
+   "id": "eggsM",
+   "name": "ביצים M",
+   "size": "12 יח׳",
+   "aisle": "dairy",
+   "icon": "eggs",
+   "emoji": "🥚",
+   "match": [
+    [
+     "ביצים",
+     "ביצה"
+    ],
+    [
+     "M",
+     "בינוניות"
+    ]
+   ],
+   "exclude": [
+    "30"
+   ],
+   "range": [
+    8,
+    22
+   ]
+  },
+  {
+   "id": "cottage5",
+   "name": "קוטג׳ 5%",
+   "size": "250 גרם",
+   "aisle": "dairy",
+   "icon": "cottage",
+   "emoji": "🥣",
+   "match": [
+    [
+     "קוטג"
+    ],
+    [
+     "5%"
+    ]
+   ],
+   "exclude": [
+    "750",
+    "דל"
+   ],
+   "range": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "white5",
+   "name": "גבינה לבנה 5%",
+   "size": "250 גרם",
+   "aisle": "dairy",
+   "icon": "cheese",
+   "emoji": "🧀",
+   "match": [
+    [
+     "גבינה לבנה",
+     "לבנה"
+    ],
+    [
+     "5%"
+    ]
+   ],
+   "exclude": [
+    "750"
+   ],
+   "range": [
+    3.5,
+    9
+   ]
+  },
+  {
+   "id": "yellow",
+   "name": "גבינה צהובה פרוסה",
+   "size": "200 גרם",
+   "aisle": "dairy",
+   "icon": "cheese",
+   "emoji": "🧀",
+   "match": [
+    [
+     "צהובה",
+     "עמק",
+     "גאודה"
+    ],
+    [
+     "פרוס"
+    ]
+   ],
+   "exclude": [
+    "מגורר"
+   ],
+   "range": [
+    9,
+    28
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "יוגורט",
+   "size": "150-200 גרם",
+   "aisle": "dairy",
+   "icon": "yogurt",
+   "emoji": "🥣",
+   "match": [
+    [
+     "יוגורט"
+    ]
+   ],
+   "exclude": [
+    "שתיה",
+    "מארז",
+    "4*",
+    "6*"
+   ],
+   "range": [
+    2.5,
+    8
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "חמאה",
+   "size": "200 גרם",
+   "aisle": "dairy",
+   "icon": "cheese",
+   "emoji": "🧈",
+   "match": [
+    [
+     "חמאה"
+    ]
+   ],
+   "exclude": [
+    "מרגרינה",
+    "בוטנים",
+    "עוגיות"
+   ],
+   "range": [
+    6,
+    16
+   ]
+  },
+  {
+   "id": "cream",
+   "name": "שמנת מתוקה",
+   "size": "250 מ״ל",
+   "aisle": "dairy",
+   "icon": "milk",
+   "emoji": "🥛",
+   "match": [
+    [
+     "שמנת מתוקה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "sourcream",
+   "name": "שמנת חמוצה",
+   "size": "200 מ״ל",
+   "aisle": "dairy",
+   "icon": "yogurt",
+   "emoji": "🥣",
+   "match": [
+    [
+     "שמנת חמוצה",
+     "שמנת 15%"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "labane",
+   "name": "לבנה",
+   "size": "250 גרם",
+   "aisle": "dairy",
+   "icon": "yogurt",
+   "emoji": "🥣",
+   "match": [
+    [
+     "לבנה"
+    ]
+   ],
+   "exclude": [
+    "גבינה לבנה"
+   ],
+   "range": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "chocomilk",
+   "name": "שוקו",
+   "size": "1 ליטר",
+   "aisle": "dairy",
+   "icon": "milk",
+   "emoji": "🍫",
+   "match": [
+    [
+     "שוקו"
+    ]
+   ],
+   "exclude": [
+    "אבקה",
+    "ממרח"
+   ],
+   "range": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "pudding",
+   "name": "מעדן חלב",
+   "size": "מארז",
+   "aisle": "dairy",
+   "icon": "yogurt",
+   "emoji": "🍮",
+   "match": [
+    [
+     "מעדן"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "tomato",
+   "name": "עגבניות",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "tomato",
+   "emoji": "🍅",
+   "match": [
+    [
+     "עגבני"
+    ]
+   ],
+   "exclude": [
+    "שרי",
+    "רסק",
+    "מרוסק",
+    "רוטב",
+    "מיובש",
+    "קופסה"
+   ],
+   "range": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "cherry",
+   "name": "עגבניות שרי",
+   "size": "500 גרם",
+   "aisle": "produce",
+   "icon": "tomato",
+   "emoji": "🍅",
+   "match": [
+    [
+     "שרי"
+    ]
+   ],
+   "exclude": [
+    "רוטב"
+   ],
+   "range": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "cucumber",
+   "name": "מלפפונים",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "cucumber",
+   "emoji": "🥒",
+   "match": [
+    [
+     "מלפפון"
+    ]
+   ],
+   "exclude": [
+    "חמוצ",
+    "כבוש",
+    "במלח"
+   ],
+   "range": [
+    3,
+    14
+   ]
+  },
+  {
+   "id": "pepper",
+   "name": "פלפל אדום",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "tomato",
+   "emoji": "🫑",
+   "match": [
+    [
+     "פלפל"
+    ],
+    [
+     "אדום"
+    ]
+   ],
+   "exclude": [
+    "חריף",
+    "שחור",
+    "גרוס",
+    "ממולא"
+   ],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "onion",
+   "name": "בצל",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🧅",
+   "match": [
+    [
+     "בצל"
+    ]
+   ],
+   "exclude": [
+    "ירוק",
+    "מטוגן",
+    "אבקת",
+    "מיובש"
+   ],
+   "range": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "potato",
+   "name": "תפוחי אדמה",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🥔",
+   "match": [
+    [
+     "תפוח אדמה",
+     "תפוחי אדמה",
+     "תפו\"א"
+    ]
+   ],
+   "exclude": [
+    "צ'יפס",
+    "פירה",
+    "חטיף"
+   ],
+   "range": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "sweetpotato",
+   "name": "בטטה",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🍠",
+   "match": [
+    [
+     "בטטה"
+    ]
+   ],
+   "exclude": [
+    "צ'יפס"
+   ],
+   "range": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "carrot",
+   "name": "גזר",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🥕",
+   "match": [
+    [
+     "גזר"
+    ]
+   ],
+   "exclude": [
+    "מיץ",
+    "מבושל",
+    "בייבי"
+   ],
+   "range": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "lettuce",
+   "name": "חסה",
+   "size": "יחידה",
+   "aisle": "produce",
+   "icon": "cucumber",
+   "emoji": "🥬",
+   "match": [
+    [
+     "חסה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    13
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "לימון",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "banana",
+   "emoji": "🍋",
+   "match": [
+    [
+     "לימון"
+    ]
+   ],
+   "exclude": [
+    "מיץ",
+    "תרכיז",
+    "ליים",
+    "בטעם"
+   ],
+   "range": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "banana",
+   "name": "בננות",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "banana",
+   "emoji": "🍌",
+   "match": [
+    [
+     "בננה",
+     "בננות"
+    ]
+   ],
+   "exclude": [
+    "יבש",
+    "שבבי",
+    "חטיף",
+    "בטעם"
+   ],
+   "range": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "תפוחי עץ",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "apple",
+   "emoji": "🍎",
+   "match": [
+    [
+     "תפוח עץ",
+     "תפוחי עץ",
+     "תפוח פינק",
+     "תפוח גרנד"
+    ]
+   ],
+   "exclude": [
+    "מיץ",
+    "רסק",
+    "חומץ",
+    "בטעם"
+   ],
+   "range": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "תפוזים",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "apple",
+   "emoji": "🍊",
+   "match": [
+    [
+     "תפוז"
+    ]
+   ],
+   "exclude": [
+    "מיץ",
+    "בטעם",
+    "קליפות"
+   ],
+   "range": [
+    3,
+    14
+   ]
+  },
+  {
+   "id": "avocado",
+   "name": "אבוקדו",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "apple",
+   "emoji": "🥑",
+   "match": [
+    [
+     "אבוקדו"
+    ]
+   ],
+   "exclude": [
+    "ממרח",
+    "שמן"
+   ],
+   "range": [
+    6,
+    28
+   ]
+  },
+  {
+   "id": "grapes",
+   "name": "ענבים",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "apple",
+   "emoji": "🍇",
+   "match": [
+    [
+     "ענבים"
+    ]
+   ],
+   "exclude": [
+    "מיץ",
+    "יין",
+    "צימוקים"
+   ],
+   "range": [
+    7,
+    30
+   ]
+  },
+  {
+   "id": "strawberry",
+   "name": "תותים",
+   "size": "250 גרם",
+   "aisle": "produce",
+   "icon": "apple",
+   "emoji": "🍓",
+   "match": [
+    [
+     "תות"
+    ]
+   ],
+   "exclude": [
+    "ריבה",
+    "בטעם",
+    "מיץ",
+    "קפוא"
+   ],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "garlic",
+   "name": "שום",
+   "size": "3 יח׳",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🧄",
+   "match": [
+    [
+     "שום"
+    ]
+   ],
+   "exclude": [
+    "אבקת",
+    "כתוש",
+    "מיובש",
+    "בטעם"
+   ],
+   "range": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "פטרוזיליה/כוסברה",
+   "size": "צרור",
+   "aisle": "produce",
+   "icon": "cucumber",
+   "emoji": "🌿",
+   "match": [
+    [
+     "פטרוזיליה",
+     "כוסברה",
+     "שמיר"
+    ]
+   ],
+   "exclude": [
+    "מיובש",
+    "קפוא"
+   ],
+   "range": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "zucchini",
+   "name": "קישואים",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "cucumber",
+   "emoji": "🥒",
+   "match": [
+    [
+     "קישוא"
+    ]
+   ],
+   "exclude": [
+    "ממולא"
+   ],
+   "range": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "eggplant",
+   "name": "חציל",
+   "size": "1 ק״ג",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🍆",
+   "match": [
+    [
+     "חציל"
+    ]
+   ],
+   "exclude": [
+    "סלט",
+    "קלוי",
+    "ממרח"
+   ],
+   "range": [
+    3,
+    14
+   ]
+  },
+  {
+   "id": "mushroom",
+   "name": "פטריות",
+   "size": "250 גרם",
+   "aisle": "produce",
+   "icon": "basket",
+   "emoji": "🍄",
+   "match": [
+    [
+     "פטריות",
+     "שמפיניון"
+    ]
+   ],
+   "exclude": [
+    "שימורים",
+    "קופסה",
+    "מרק"
+   ],
+   "range": [
+    4,
+    16
+   ]
+  },
+  {
+   "id": "bread",
+   "name": "לחם אחיד",
+   "size": "750 גרם",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🍞",
+   "match": [
+    [
+     "לחם אחיד",
+     "לחם לבן אחיד"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "breadwhole",
+   "name": "לחם מלא",
+   "size": "750 גרם",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🍞",
+   "match": [
+    [
+     "לחם"
+    ],
+    [
+     "מלא",
+     "חיטה מלאה"
+    ]
+   ],
+   "exclude": [
+    "פירורי",
+    "פריכיות"
+   ],
+   "range": [
+    7,
+    22
+   ]
+  },
+  {
+   "id": "pita",
+   "name": "פיתות",
+   "size": "10 יח׳",
+   "aisle": "bakery",
+   "icon": "pita",
+   "emoji": "🫓",
+   "match": [
+    [
+     "פיתה",
+     "פיתות"
+    ]
+   ],
+   "exclude": [
+    "חטיף",
+    "צ'יפס"
+   ],
+   "range": [
+    4,
+    15
+   ]
+  },
+  {
+   "id": "challah",
+   "name": "חלה",
+   "size": "יחידה",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🥖",
+   "match": [
+    [
+     "חלה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "rolls",
+   "name": "לחמניות",
+   "size": "מארז",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🥯",
+   "match": [
+    [
+     "לחמני"
+    ]
+   ],
+   "exclude": [
+    "פירורי"
+   ],
+   "range": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "toast",
+   "name": "לחם טוסט",
+   "size": "750 גרם",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🍞",
+   "match": [
+    [
+     "טוסט"
+    ]
+   ],
+   "exclude": [
+    "מכשיר",
+    "גבינה"
+   ],
+   "range": [
+    6,
+    20
+   ]
+  },
+  {
+   "id": "crackers",
+   "name": "פריכיות",
+   "size": "מארז",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🍘",
+   "match": [
+    [
+     "פריכיות"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    15
+   ]
+  },
+  {
+   "id": "chickbreast",
+   "name": "חזה עוף",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🍗",
+   "match": [
+    [
+     "חזה עוף",
+     "חזה"
+    ]
+   ],
+   "exclude": [
+    "נקניק",
+    "פסטרמה",
+    "קפוא",
+    "שניצל מוכן"
+   ],
+   "range": [
+    25,
+    65
+   ]
+  },
+  {
+   "id": "schnitzel",
+   "name": "שניצל",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🍗",
+   "match": [
+    [
+     "שניצל"
+    ]
+   ],
+   "exclude": [
+    "פריך מוכן",
+    "תירס",
+    "צמחי"
+   ],
+   "range": [
+    25,
+    70
+   ]
+  },
+  {
+   "id": "chickthigh",
+   "name": "פרגיות",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🍗",
+   "match": [
+    [
+     "פרגית",
+     "פרגיות"
+    ]
+   ],
+   "exclude": [
+    "נקניק"
+   ],
+   "range": [
+    28,
+    70
+   ]
+  },
+  {
+   "id": "wholechick",
+   "name": "עוף שלם",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🐔",
+   "match": [
+    [
+     "עוף שלם"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    12,
+    35
+   ]
+  },
+  {
+   "id": "mince",
+   "name": "בשר טחון",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🥩",
+   "match": [
+    [
+     "טחון"
+    ]
+   ],
+   "exclude": [
+    "צמחי",
+    "פלפל",
+    "שום"
+   ],
+   "range": [
+    30,
+    95
+   ]
+  },
+  {
+   "id": "pastrami",
+   "name": "פסטרמה",
+   "size": "100 גרם",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🥓",
+   "match": [
+    [
+     "פסטרמה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "sausage",
+   "name": "נקניקיות",
+   "size": "מארז",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🌭",
+   "match": [
+    [
+     "נקניקיות",
+     "נקניקיה"
+    ]
+   ],
+   "exclude": [
+    "צמחי"
+   ],
+   "range": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "tuna",
+   "name": "טונה בשמן",
+   "size": "4 יח׳",
+   "aisle": "meat",
+   "icon": "oil",
+   "emoji": "🐟",
+   "match": [
+    [
+     "טונה"
+    ]
+   ],
+   "exclude": [
+    "סלט",
+    "קפוא",
+    "פילה טרי"
+   ],
+   "range": [
+    12,
+    40
+   ]
+  },
+  {
+   "id": "salmon",
+   "name": "סלמון",
+   "size": "1 ק״ג",
+   "aisle": "meat",
+   "icon": "chicken",
+   "emoji": "🐟",
+   "match": [
+    [
+     "סלמון"
+    ]
+   ],
+   "exclude": [
+    "מעושן",
+    "שימורים"
+   ],
+   "range": [
+    45,
+    130
+   ]
+  },
+  {
+   "id": "hummus",
+   "name": "חומוס",
+   "size": "400 גרם",
+   "aisle": "meat",
+   "icon": "hummus",
+   "emoji": "🫘",
+   "match": [
+    [
+     "חומוס"
+    ]
+   ],
+   "exclude": [
+    "גרגרי",
+    "יבש",
+    "שימורים",
+    "קמח"
+   ],
+   "range": [
+    4,
+    16
+   ]
+  },
+  {
+   "id": "tahini",
+   "name": "טחינה",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "hummus",
+   "emoji": "🥣",
+   "match": [
+    [
+     "טחינה"
+    ]
+   ],
+   "exclude": [
+    "חלבה",
+    "עוגיות"
+   ],
+   "range": [
+    8,
+    28
+   ]
+  },
+  {
+   "id": "salads",
+   "name": "סלט מוכן",
+   "size": "400 גרם",
+   "aisle": "meat",
+   "icon": "hummus",
+   "emoji": "🥗",
+   "match": [
+    [
+     "סלט"
+    ],
+    [
+     "חצילים",
+     "מטבוחה",
+     "כרוב",
+     "טורקי",
+     "ירקות"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "rice",
+   "name": "אורז",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "rice",
+   "emoji": "🍚",
+   "match": [
+    [
+     "אורז"
+    ]
+   ],
+   "exclude": [
+    "פריכיות",
+    "קמח",
+    "חטיף",
+    "משקה",
+    "עוגיות"
+   ],
+   "range": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "pasta",
+   "name": "פסטה",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "pasta",
+   "emoji": "🍝",
+   "match": [
+    [
+     "פסטה",
+     "ספגטי",
+     "פנה",
+     "פוזילי"
+    ]
+   ],
+   "exclude": [
+    "רוטב",
+    "מוכנה"
+   ],
+   "range": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "ptitim",
+   "name": "פתיתים",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "pasta",
+   "emoji": "🍝",
+   "match": [
+    [
+     "פתיתים"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "couscous",
+   "name": "קוסקוס",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "rice",
+   "emoji": "🍚",
+   "match": [
+    [
+     "קוסקוס"
+    ]
+   ],
+   "exclude": [
+    "מוכן"
+   ],
+   "range": [
+    4,
+    15
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "שמן קנולה",
+   "size": "1 ליטר",
+   "aisle": "pantry",
+   "icon": "oil",
+   "emoji": "🫒",
+   "match": [
+    [
+     "שמן"
+    ],
+    [
+     "קנולה",
+     "חמניות",
+     "צמחי"
+    ]
+   ],
+   "exclude": [
+    "תרסיס"
+   ],
+   "range": [
+    7,
+    22
+   ]
+  },
+  {
+   "id": "oliveoil",
+   "name": "שמן זית",
+   "size": "750 מ״ל",
+   "aisle": "pantry",
+   "icon": "oil",
+   "emoji": "🫒",
+   "match": [
+    [
+     "שמן זית"
+    ]
+   ],
+   "exclude": [
+    "תרסיס",
+    "טונה",
+    "בשמן זית"
+   ],
+   "range": [
+    22,
+    75
+   ]
+  },
+  {
+   "id": "flour",
+   "name": "קמח",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🌾",
+   "match": [
+    [
+     "קמח"
+    ]
+   ],
+   "exclude": [
+    "תופח",
+    "מצה"
+   ],
+   "range": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "סוכר",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🧂",
+   "match": [
+    [
+     "סוכר"
+    ]
+   ],
+   "exclude": [
+    "ללא סוכר",
+    "דל סוכר",
+    "חום",
+    "ממתיק",
+    "וניל",
+    "אבקת"
+   ],
+   "range": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "salt",
+   "name": "מלח",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🧂",
+   "match": [
+    [
+     "מלח"
+    ]
+   ],
+   "exclude": [
+    "חטיף",
+    "בייגלה",
+    "במלח",
+    "דג"
+   ],
+   "range": [
+    1.5,
+    9
+   ]
+  },
+  {
+   "id": "coffeeinst",
+   "name": "קפה נמס",
+   "size": "200 גרם",
+   "aisle": "pantry",
+   "icon": "coffee",
+   "emoji": "☕",
+   "match": [
+    [
+     "קפה"
+    ],
+    [
+     "נמס",
+     "אלית",
+     "עלית מגורען",
+     "טייסטרס"
+    ]
+   ],
+   "exclude": [
+    "קפסול",
+    "שוקו"
+   ],
+   "range": [
+    15,
+    55
+   ]
+  },
+  {
+   "id": "coffeeturk",
+   "name": "קפה טורקי",
+   "size": "200 גרם",
+   "aisle": "pantry",
+   "icon": "coffee",
+   "emoji": "☕",
+   "match": [
+    [
+     "קפה"
+    ],
+    [
+     "טורקי",
+     "שחור"
+    ]
+   ],
+   "exclude": [
+    "קפסול"
+   ],
+   "range": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "caps",
+   "name": "קפסולות קפה",
+   "size": "10 יח׳",
+   "aisle": "pantry",
+   "icon": "coffee",
+   "emoji": "☕",
+   "match": [
+    [
+     "קפסול"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    10,
+    40
+   ]
+  },
+  {
+   "id": "tea",
+   "name": "תה",
+   "size": "25 שקיקים",
+   "aisle": "pantry",
+   "icon": "coffee",
+   "emoji": "🍵",
+   "match": [
+    [
+     "תה"
+    ]
+   ],
+   "exclude": [
+    "קר",
+    "משקה",
+    "תפוח"
+   ],
+   "range": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "cereal",
+   "name": "דגני בוקר",
+   "size": "מארז",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🥣",
+   "match": [
+    [
+     "דגני בוקר",
+     "קורנפלקס",
+     "כריות"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    9,
+    30
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "דבש",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🍯",
+   "match": [
+    [
+     "דבש"
+    ]
+   ],
+   "exclude": [
+    "בטעם",
+    "עוגת"
+   ],
+   "range": [
+    12,
+    45
+   ]
+  },
+  {
+   "id": "jam",
+   "name": "ריבה",
+   "size": "מארז",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🍓",
+   "match": [
+    [
+     "ריבה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    7,
+    25
+   ]
+  },
+  {
+   "id": "spread",
+   "name": "ממרח שוקולד",
+   "size": "350 גרם",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🍫",
+   "match": [
+    [
+     "ממרח"
+    ],
+    [
+     "שוקולד",
+     "השחר",
+     "נוטלה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    8,
+    30
+   ]
+  },
+  {
+   "id": "ketchup",
+   "name": "קטשופ",
+   "size": "750 גרם",
+   "aisle": "pantry",
+   "icon": "tomato",
+   "emoji": "🍅",
+   "match": [
+    [
+     "קטשופ"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    22
+   ]
+  },
+  {
+   "id": "mayo",
+   "name": "מיונז",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🥚",
+   "match": [
+    [
+     "מיונז"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    22
+   ]
+  },
+  {
+   "id": "tomsauce",
+   "name": "רסק עגבניות",
+   "size": "מארז",
+   "aisle": "pantry",
+   "icon": "tomato",
+   "emoji": "🥫",
+   "match": [
+    [
+     "רסק",
+     "רוטב עגבניות"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "corn",
+   "name": "תירס שימורים",
+   "size": "קופסה",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🌽",
+   "match": [
+    [
+     "תירס"
+    ]
+   ],
+   "exclude": [
+    "שניצל",
+    "פופקורן",
+    "קמח",
+    "פתיתי"
+   ],
+   "range": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "chickpeas",
+   "name": "גרגרי חומוס",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "hummus",
+   "emoji": "🫘",
+   "match": [
+    [
+     "גרגרי חומוס",
+     "חומוס יבש"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    5,
+    22
+   ]
+  },
+  {
+   "id": "lentils",
+   "name": "עדשים",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "rice",
+   "emoji": "🫘",
+   "match": [
+    [
+     "עדשים"
+    ]
+   ],
+   "exclude": [
+    "מרק מוכן"
+   ],
+   "range": [
+    5,
+    22
+   ]
+  },
+  {
+   "id": "oats",
+   "name": "שיבולת שועל",
+   "size": "500 גרם",
+   "aisle": "pantry",
+   "icon": "rice",
+   "emoji": "🥣",
+   "match": [
+    [
+     "שיבולת שועל",
+     "קוואקר"
+    ]
+   ],
+   "exclude": [
+    "חטיף",
+    "משקה"
+   ],
+   "range": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "soup",
+   "name": "אבקת מרק",
+   "size": "מארז",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🍲",
+   "match": [
+    [
+     "אבקת מרק",
+     "מרק עוף"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "spices",
+   "name": "תבלינים",
+   "size": "יחידה",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🌶️",
+   "match": [
+    [
+     "פפריקה",
+     "כמון",
+     "כורכום",
+     "פלפל שחור"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "nuts",
+   "name": "אגוזים/שקדים",
+   "size": "200 גרם",
+   "aisle": "sweets",
+   "icon": "basket",
+   "emoji": "🥜",
+   "match": [
+    [
+     "שקדים",
+     "אגוזי מלך",
+     "קשיו"
+    ]
+   ],
+   "exclude": [
+    "משקה",
+    "חלב"
+   ],
+   "range": [
+    10,
+    45
+   ]
+  },
+  {
+   "id": "water6",
+   "name": "מים מינרלים",
+   "size": "6×1.5 ליטר",
+   "aisle": "drinks",
+   "icon": "water",
+   "emoji": "💧",
+   "match": [
+    [
+     "מים מינרלים",
+     "מי עדן",
+     "נביעות",
+     "מים"
+    ],
+    [
+     "6"
+    ]
+   ],
+   "exclude": [
+    "סודה",
+    "בטעם"
+   ],
+   "range": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "soda",
+   "name": "סודה",
+   "size": "6×1.5 ליטר",
+   "aisle": "drinks",
+   "icon": "water",
+   "emoji": "🫧",
+   "match": [
+    [
+     "סודה"
+    ]
+   ],
+   "exclude": [
+    "לשתייה"
+   ],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "cola",
+   "name": "קוקה קולה",
+   "size": "1.5 ליטר",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🥤",
+   "match": [
+    [
+     "קולה",
+     "קוקה"
+    ]
+   ],
+   "exclude": [
+    "זירו",
+    "דיאט",
+    "פחית"
+   ],
+   "range": [
+    5,
+    14
+   ]
+  },
+  {
+   "id": "colazero",
+   "name": "קולה זירו",
+   "size": "1.5 ליטר",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🥤",
+   "match": [
+    [
+     "קולה",
+     "קוקה"
+    ],
+    [
+     "זירו",
+     "דיאט"
+    ]
+   ],
+   "exclude": [
+    "פחית"
+   ],
+   "range": [
+    5,
+    14
+   ]
+  },
+  {
+   "id": "juice",
+   "name": "מיץ תפוזים",
+   "size": "1 ליטר",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🧃",
+   "match": [
+    [
+     "מיץ"
+    ],
+    [
+     "תפוז"
+    ]
+   ],
+   "exclude": [
+    "תרכיז",
+    "פטל"
+   ],
+   "range": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "raspberry",
+   "name": "תרכיז פטל",
+   "size": "1.5 ליטר",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🧃",
+   "match": [
+    [
+     "פטל"
+    ]
+   ],
+   "exclude": [
+    "ריבה"
+   ],
+   "range": [
+    6,
+    22
+   ]
+  },
+  {
+   "id": "beer",
+   "name": "בירה",
+   "size": "6 יח׳",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🍺",
+   "match": [
+    [
+     "בירה"
+    ]
+   ],
+   "exclude": [
+    "שמרי",
+    "ללא אלכוהול"
+   ],
+   "range": [
+    15,
+    60
+   ]
+  },
+  {
+   "id": "wine",
+   "name": "יין",
+   "size": "750 מ״ל",
+   "aisle": "drinks",
+   "icon": "cola",
+   "emoji": "🍷",
+   "match": [
+    [
+     "יין"
+    ]
+   ],
+   "exclude": [
+    "חומץ",
+    "ענבים"
+   ],
+   "range": [
+    15,
+    90
+   ]
+  },
+  {
+   "id": "chocolate",
+   "name": "שוקולד",
+   "size": "100 גרם",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🍫",
+   "match": [
+    [
+     "שוקולד"
+    ]
+   ],
+   "exclude": [
+    "ממרח",
+    "שוקו",
+    "חלב",
+    "פודינג",
+    "עוגה"
+   ],
+   "range": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "bamba",
+   "name": "במבה",
+   "size": "80 גרם",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🥜",
+   "match": [
+    [
+     "במבה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    2.5,
+    9
+   ]
+  },
+  {
+   "id": "bisli",
+   "name": "ביסלי",
+   "size": "70 גרם",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🥨",
+   "match": [
+    [
+     "ביסלי"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    2.5,
+    9
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "צ׳יפס",
+   "size": "50-100 גרם",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🥔",
+   "match": [
+    [
+     "תפוצ'יפס",
+     "צ'יפס"
+    ]
+   ],
+   "exclude": [
+    "קפוא",
+    "תנור"
+   ],
+   "range": [
+    3,
+    14
+   ]
+  },
+  {
+   "id": "cookies",
+   "name": "עוגיות",
+   "size": "מארז",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🍪",
+   "match": [
+    [
+     "עוגיות",
+     "ביסקוויט"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "wafers",
+   "name": "ופלים",
+   "size": "מארז",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🧇",
+   "match": [
+    [
+     "ופל",
+     "ופלים"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "icecream",
+   "name": "גלידה",
+   "size": "1 ליטר",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🍦",
+   "match": [
+    [
+     "גלידה"
+    ]
+   ],
+   "exclude": [
+    "גביע",
+    "מכונת"
+   ],
+   "range": [
+    12,
+    45
+   ]
+  },
+  {
+   "id": "gum",
+   "name": "מסטיק",
+   "size": "מארז",
+   "aisle": "sweets",
+   "icon": "chocolate",
+   "emoji": "🍬",
+   "match": [
+    [
+     "מסטיק"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "עוגה",
+   "size": "יחידה",
+   "aisle": "sweets",
+   "icon": "bread",
+   "emoji": "🍰",
+   "match": [
+    [
+     "עוגה",
+     "עוגת"
+    ]
+   ],
+   "exclude": [
+    "תבנית",
+    "אבקה"
+   ],
+   "range": [
+    9,
+    40
+   ]
+  },
+  {
+   "id": "frozenveg",
+   "name": "ירקות קפואים",
+   "size": "800 גרם",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🧊",
+   "match": [
+    [
+     "קפוא"
+    ],
+    [
+     "אפונה",
+     "שעועית",
+     "ירקות",
+     "תערובת",
+     "ברוקולי"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "frozenfries",
+   "name": "צ׳יפס קפוא",
+   "size": "1 ק״ג",
+   "aisle": "pantry",
+   "icon": "basket",
+   "emoji": "🍟",
+   "match": [
+    [
+     "צ'יפס"
+    ],
+    [
+     "קפוא",
+     "תנור"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    9,
+    30
+   ]
+  },
+  {
+   "id": "pizza",
+   "name": "פיצה קפואה",
+   "size": "יחידה",
+   "aisle": "pantry",
+   "icon": "bread",
+   "emoji": "🍕",
+   "match": [
+    [
+     "פיצה"
+    ]
+   ],
+   "exclude": [
+    "רוטב",
+    "בצק"
+   ],
+   "range": [
+    12,
+    40
+   ]
+  },
+  {
+   "id": "bourekas",
+   "name": "בורקס",
+   "size": "1 ק״ג",
+   "aisle": "bakery",
+   "icon": "bread",
+   "emoji": "🥐",
+   "match": [
+    [
+     "בורקס"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    12,
+    45
+   ]
+  },
+  {
+   "id": "toiletpaper",
+   "name": "נייר טואלט",
+   "size": "32 גלילים",
+   "aisle": "clean",
+   "icon": "toilet_paper",
+   "emoji": "🧻",
+   "match": [
+    [
+     "נייר טואלט",
+     "נייר טואלט"
+    ]
+   ],
+   "exclude": [
+    "לח",
+    "מגבון"
+   ],
+   "range": [
+    25,
+    75
+   ]
+  },
+  {
+   "id": "papertowel",
+   "name": "מגבות נייר",
+   "size": "6 גלילים",
+   "aisle": "clean",
+   "icon": "toilet_paper",
+   "emoji": "🧻",
+   "match": [
+    [
+     "מגבת נייר",
+     "מגבות נייר",
+     "נייר מגבת"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    12,
+    45
+   ]
+  },
+  {
+   "id": "tissues",
+   "name": "ממחטות",
+   "size": "מארז",
+   "aisle": "clean",
+   "icon": "toilet_paper",
+   "emoji": "🤧",
+   "match": [
+    [
+     "ממחטות",
+     "טישו"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    22
+   ]
+  },
+  {
+   "id": "detergent",
+   "name": "אבקת/ג׳ל כביסה",
+   "size": "3 ליטר",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "כביסה"
+    ],
+    [
+     "ג'ל",
+     "אבקת",
+     "נוזל",
+     "קפסולות"
+    ]
+   ],
+   "exclude": [
+    "מרכך"
+   ],
+   "range": [
+    20,
+    75
+   ]
+  },
+  {
+   "id": "softener",
+   "name": "מרכך כביסה",
+   "size": "4 ליטר",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "מרכך"
+    ],
+    [
+     "כביסה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    12,
+    45
+   ]
+  },
+  {
+   "id": "dishsoap",
+   "name": "סבון כלים",
+   "size": "1 ליטר",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧽",
+   "match": [
+    [
+     "סבון כלים",
+     "נוזל כלים",
+     "פיירי"
+    ]
+   ],
+   "exclude": [
+    "מדיח"
+   ],
+   "range": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "dishtabs",
+   "name": "טבליות מדיח",
+   "size": "מארז",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🍽️",
+   "match": [
+    [
+     "מדיח"
+    ]
+   ],
+   "exclude": [
+    "מלח"
+   ],
+   "range": [
+    20,
+    80
+   ]
+  },
+  {
+   "id": "bleach",
+   "name": "אקונומיקה",
+   "size": "2 ליטר",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "אקונומיקה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    4,
+    16
+   ]
+  },
+  {
+   "id": "floor",
+   "name": "נוזל רצפות",
+   "size": "2 ליטר",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "רצפות",
+     "ספונג'ה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    24
+   ]
+  },
+  {
+   "id": "trashbags",
+   "name": "שקיות אשפה",
+   "size": "גליל",
+   "aisle": "clean",
+   "icon": "basket",
+   "emoji": "🗑️",
+   "match": [
+    [
+     "שקיות אשפה",
+     "שקית אשפה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "foil",
+   "name": "נייר כסף",
+   "size": "מארז",
+   "aisle": "clean",
+   "icon": "basket",
+   "emoji": "🧻",
+   "match": [
+    [
+     "נייר כסף",
+     "רדיד אלומיניום"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "sponges",
+   "name": "ספוגים",
+   "size": "מארז",
+   "aisle": "clean",
+   "icon": "basket",
+   "emoji": "🧽",
+   "match": [
+    [
+     "ספוג"
+    ]
+   ],
+   "exclude": [
+    "עוגה"
+   ],
+   "range": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "shampoo",
+   "name": "שמפו",
+   "size": "700 מ״ל",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "שמפו"
+    ]
+   ],
+   "exclude": [
+    "כלבים"
+   ],
+   "range": [
+    9,
+    40
+   ]
+  },
+  {
+   "id": "soap",
+   "name": "סבון גוף",
+   "size": "750 מ״ל",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧼",
+   "match": [
+    [
+     "סבון גוף",
+     "תחליב רחצה",
+     "ג'ל רחצה"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    8,
+    35
+   ]
+  },
+  {
+   "id": "handsoap",
+   "name": "סבון ידיים",
+   "size": "מארז",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧼",
+   "match": [
+    [
+     "סבון ידיים",
+     "סבון נוזלי"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "toothpaste",
+   "name": "משחת שיניים",
+   "size": "100 מ״ל",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🪥",
+   "match": [
+    [
+     "משחת שיניים"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    28
+   ]
+  },
+  {
+   "id": "deodorant",
+   "name": "דאודורנט",
+   "size": "יחידה",
+   "aisle": "clean",
+   "icon": "detergent",
+   "emoji": "🧴",
+   "match": [
+    [
+     "דאודורנט"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    8,
+    35
+   ]
+  },
+  {
+   "id": "diapers",
+   "name": "חיתולים",
+   "size": "מארז",
+   "aisle": "baby",
+   "icon": "diapers",
+   "emoji": "👶",
+   "match": [
+    [
+     "חיתול"
+    ]
+   ],
+   "exclude": [
+    "מגבונים",
+    "משטח"
+   ],
+   "range": [
+    30,
+    110
+   ]
+  },
+  {
+   "id": "wipes",
+   "name": "מגבונים לחים",
+   "size": "מארז",
+   "aisle": "baby",
+   "icon": "diapers",
+   "emoji": "🧻",
+   "match": [
+    [
+     "מגבונים"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    6,
+    30
+   ]
+  },
+  {
+   "id": "formula",
+   "name": "תמ״ל",
+   "size": "700 גרם",
+   "aisle": "baby",
+   "icon": "milk",
+   "emoji": "🍼",
+   "match": [
+    [
+     "מטרנה",
+     "סימילאק",
+     "תמ\"ל",
+     "נוטרילון"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    40,
+    120
+   ]
+  },
+  {
+   "id": "catfood",
+   "name": "מזון לחתולים",
+   "size": "1 ק״ג",
+   "aisle": "baby",
+   "icon": "basket",
+   "emoji": "🐱",
+   "match": [
+    [
+     "חתול"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    12,
+    70
+   ]
+  },
+  {
+   "id": "dogfood",
+   "name": "מזון לכלבים",
+   "size": "3 ק״ג",
+   "aisle": "baby",
+   "icon": "basket",
+   "emoji": "🐶",
+   "match": [
+    [
+     "כלב"
+    ]
+   ],
+   "exclude": [],
+   "range": [
+    20,
+    120
+   ]
+  }
+ ]
+}
