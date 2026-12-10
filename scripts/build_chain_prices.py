@@ -95,7 +95,7 @@ def download(chain: str) -> list:
         output_configuration={'output_mode': 'disk', 'base_storage_path': str(base)},
         status_configuration={'database_type': 'json', 'base_path': str(DUMPS / f'status_{chain}')},
     )
-    runner.run(limit=STORES, files_types=['PRICE_FULL_FILE'])
+    runner.run(limit=STORES, files_types=['PRICE_FULL_FILE'], when_date='latest')
     return [p for p in base.rglob('*') if p.is_file() and 'price' in p.name.lower()]
 
 
