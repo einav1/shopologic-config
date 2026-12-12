@@ -1,0 +1,44 @@
+# מבצעים לפי רשת לשופולוגית: פעמיים ביום (בבוקר ובצהריים, שעון ישראל), מקבצי PromoFull של הרשתות.
+# כל רשת רצה בנפרד עם הגבלת זמן – רשת שנכשלה לא מוחקת את קובץ המבצעים הקודם שלה.
+# האפליקציה מסננת מבצעים שנגמרו לפי התאריך, ומפסיקה להשתמש בקובץ שלא התעדכן יותר מיומיים.
+name: Chain promos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 2 * * *'
+    - cron: '47 10 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chain-promos
+  cancel-in-progress: false
+
+jobs:
+  promos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the price-transparency scraper
+        run: |
+          pip install il-supermarket-scraper==1.0.8
+          python -m playwright install --with-deps chromium
+      - name: Build one promo file per chain
+        run: |
+          for c in $(python scripts/build_chain_prices.py --list); do
+            timeout 600 python scripts/build_chain_promos.py --chain "$c" || echo "::warning::$c promos failed"
+          done
+      - name: Commit if changed
+        run: |
+          git add prices/promos
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "prices-bot"
+          git config user.email "prices-bot@users.noreply.github.com"
+          git commit -m "Chain promos $(date -u +%FT%H)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

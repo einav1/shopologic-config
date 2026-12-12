@@ -40,4 +40,4 @@ jobs:
           git config user.name "prices-bot"
           git config user.email "prices-bot@users.noreply.github.com"
           git commit -m "Chain prices $(date +%F)"
-          git push
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
