@@ -150,6 +150,8 @@ def build_promos(chain: str, files=None):
     today = datetime.date.today().isoformat()
     merged = {}
     n_stores = 0
+    st = {'parsed': 0, 'unusable': 0, 'ended': 0, 'nocode': 0, 'noreward': 0}
+    sample = None
     for path in files:
         try:
             ps = parse_promos(unpack(path.read_bytes()))
@@ -158,8 +160,15 @@ def build_promos(chain: str, files=None):
             continue
         if ps:
             n_stores += 1
+        st['parsed'] += len(ps)
+        if ps and sample is None:
+            sample = {**ps[0], 'clubs': sorted(ps[0]['clubs']), 'codes': ps[0]['codes'][:3]}
         for p in ps:
-            if not usable(p) or (p['end'] and p['end'] < today):
+            if not usable(p):
+                st['unusable'] += 1
+                continue
+            if p['end'] and p['end'] < today:
+                st['ended'] += 1
                 continue
             key = p['id']
             m = merged.get(key)
@@ -175,10 +184,12 @@ def build_promos(chain: str, files=None):
     for p in merged.values():
         known = [by_code[c] for c in p['codes'] if c in by_code]
         if not known:
+            st['nocode'] += 1
             continue
         regular = statistics.median([pr for _, pr in known])
         r = reward(p, regular)
         if not r:
+            st['noreward'] += 1
             continue
         q, total, pct = r
         names = sorted({n for n, _ in known})
@@ -191,6 +202,15 @@ def build_promos(chain: str, files=None):
                 catalog.setdefault(item['id'], []).append(idx)
         if len(out) >= MAX_PROMOS:
             break
+    log(f'{chain}: stats {st}')
+    if sample:
+        log(f'{chain}: sample {json.dumps(sample, ensure_ascii=False)[:600]}')
+    if not out and st['parsed'] == 0:
+        try:
+            raw = unpack(files[0].read_bytes())
+            log(f'{chain}: head {raw[:700]!r}')
+        except Exception:
+            pass
     PROMO_OUT.mkdir(parents=True, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     (PROMO_OUT / f'{chain}.json').write_text(json.dumps({
