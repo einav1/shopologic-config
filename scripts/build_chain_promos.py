@@ -88,7 +88,8 @@ def parse_promos(xml: bytes):
         pid = g('promotionid') or g('promotiondescription')
         if not pid:
             continue
-        clubs = set(f.get('clubid', []))
+        # "0 - כלל הלקוחות" / "1 - המועדון" → '0' / '1'
+        clubs = {(re.match(r'\s*(\d+)', c) or [None, c.strip()])[1] for c in f.get('clubid', [])}
         if tag == 'sale' and pid in promos:      # שורה נוספת של אותו מבצע – רק הברקוד
             promos[pid]['codes'] += _codes(el)
             continue
@@ -161,8 +162,8 @@ def build_promos(chain: str, files=None):
         if ps:
             n_stores += 1
         st['parsed'] += len(ps)
-        if ps and sample is None:
-            sample = {**ps[0], 'clubs': sorted(ps[0]['clubs']), 'codes': ps[0]['codes'][:3]}
+        if ps and sample is None and any(not q['coupon'] for q in ps):
+            q0 = next(q for q in ps if not q['coupon']); sample = {**q0, 'clubs': sorted(q0['clubs']), 'codes': q0['codes'][:3]}
         for p in ps:
             if not usable(p):
                 st['unusable'] += 1
