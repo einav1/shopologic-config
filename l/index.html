@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשימת קניות · שופולוגית</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="רשימת קניות משופולוגית">
+<meta property="og:description" content="נגיעה לפתיחת הרשימה, עם מחירים לפי הרשת שלך">
+<meta property="og:image" content="https://einav1.github.io/shopologic-config/l/icon.png">
+<style>
+:root{--navy:#17206A;--ink:#141A4D;--soft:#4A5180;--muted:#7D839E;--line:#E6E8F3;--bg:#F1F2F9;--orange:#FF7A2E;--green:#13A26B}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 18px 24px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;color:#C9CEF2}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #fff}
+h1{font-size:26px;margin-top:14px;line-height:1.25}
+.meta{color:#C9CEF2;font-size:14px;margin-top:4px}
+main{max-width:520px;margin:0 auto;padding:0 14px 32px}
+.card{background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(17,24,90,.08);padding:4px 14px}
+h2{font-size:13px;color:var(--muted);margin:14px 4px 6px;font-weight:600}
+label{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid #EEF0F7;font-size:16px;cursor:pointer}
+label:first-child{border-top:0}
+input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.em{font-size:22px;width:28px;text-align:center}
+.nm{flex:1}
+.nm small{display:block;color:var(--muted);font-size:12.5px}
+.q{font-weight:700;color:var(--soft)}
+input:checked~.nm{text-decoration:line-through;color:var(--muted)}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;border-radius:26px;padding:15px;margin-top:16px}
+.open{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px rgba(255,122,46,.4)}
+.get{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.why{background:#fff;border-radius:22px;padding:16px;margin-top:16px;font-size:14px;line-height:1.6;color:var(--soft)}
+.why b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+.err{background:#fff;border-radius:22px;padding:18px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="icon.png" alt="">שופולוגית</div><h1 id="t">רשימת קניות</h1><div class="meta" id="m"></div></header>
+<main id="main"></main>
+<script>
+(function () {
+  var PKG = 'com.shopologic.app';
+  var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var AISLES = {"dairy": "חלב וביצים", "produce": "ירקות ופירות", "bakery": "מאפים", "meat": "עוף, בשר ומעדנייה", "pantry": "מזווה וקפואים", "drinks": "שתייה", "sweets": "חטיפים ומתוקים", "clean": "ניקיון וטיפוח", "baby": "תינוקות וחיות", "breakfast": "דגני בוקר", "other": "עוד"};
+  var code = location.hash.slice(1);
+  var main = document.getElementById('main');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function decode(c) {
+    var s = c.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var o = JSON.parse(new TextDecoder().decode(bytes));
+    if (!o || o.v !== 1 || !Array.isArray(o.i)) throw new Error('bad');
+    return o;
+  }
+  var o;
+  try { o = decode(code); } catch (e) {
+    main.innerHTML = '<div class="err"><b>הקישור לא תקין.</b><br>אפשר לבקש ממי ששלח לשלוח את הרשימה שוב.</div><a class="cta get" href="' + PLAY + '">להורדת שופולוגית</a>';
+    return;
+  }
+  var items = o.i.slice(0, 80).filter(function (r) { return Array.isArray(r) && typeof r[0] === 'string' && r[0].trim(); });
+  document.getElementById('t').textContent = String(o.t || 'רשימת קניות').slice(0, 60);
+  document.getElementById('m').textContent = items.length + ' מוצרים';
+  var key = 'shopo-l-' + code.slice(0, 40), done = {};
+  try { done = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  var groups = {}, order = [];
+  items.forEach(function (r, k) { var a = AISLES[r[3]] ? r[3] : 'other'; if (!groups[a]) { groups[a] = []; order.push(a); } groups[a].push([r, k]); });
+  var html = '';
+  Object.keys(AISLES).forEach(function (a) {
+    if (!groups[a]) return;
+    html += '<h2>' + AISLES[a] + '</h2><div class="card">' + groups[a].map(function (x) {
+      var r = x[0], k = x[1], q = Math.max(1, Math.min(99, Math.round(+r[2] || 1)));
+      return '<label><input type="checkbox" data-k="' + k + '"' + (done[k] ? ' checked' : '') + '><span class="em">' + esc(String(r[4] || '▫️').slice(0, 8)) + '</span><span class="nm">' + esc(r[0].slice(0, 80)) + (r[1] ? '<small>' + esc(String(r[1]).slice(0, 40)) + '</small>' : '') + '</span>' + (q > 1 ? '<span class="q">×' + q + '</span>' : '') + '</label>';
+    }).join('') + '</div>';
+  });
+  var android = /Android/i.test(navigator.userAgent);
+  var intent = 'intent://import-list?d=' + encodeURIComponent(code) + '#Intent;scheme=shopologic;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  html += android ? '<a class="cta open" href="' + intent + '">לפתוח בשופולוגית</a>' : '';
+  html += '<a class="cta get" href="' + PLAY + '">' + (android ? 'אין לך את האפליקציה? להורדה' : 'להורדת שופולוגית לאנדרואיד') + '</a>';
+  html += '<div class="why"><b>מה זה שופולוגית?</b><br>רשימת קניות עם מחיר משוער לפי הרשת, מבצעים, והתקציב שנותר עד החיוב בכרטיס. כל המידע נשמר רק בטלפון.</div>';
+  html += '<div class="note">הרשימה נמצאת רק בתוך הקישור, ולא נשמרת בשום שרת. הסימונים נשמרים רק בדפדפן הזה.</div>';
+  main.innerHTML = html;
+  main.addEventListener('change', function (e) {
+    var k = e.target.getAttribute('data-k'); if (k == null) return;
+    done[k] = e.target.checked; try { localStorage.setItem(key, JSON.stringify(done)); } catch (er) {}
+  });
+})();
+</script>
+</body>
+</html>
