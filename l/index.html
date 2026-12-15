@@ -48,19 +48,30 @@ input:checked~.nm{text-decoration:line-through;color:var(--muted)}
   var code = location.hash.slice(1);
   var main = document.getElementById('main');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function decode(c) {
-    var s = c.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+  function b64dec(x) {
+    var s = x.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
     var bin = atob(s), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var o = JSON.parse(new TextDecoder().decode(bytes));
+    return new TextDecoder().decode(bytes);
+  }
+  // גרסה 2: כותרת.מוצר.מוצר – מוצר מהקטלוג לפי מזהה (milk3*2), מוצר חופשי = ~שם בבסיס 64
+  function decode(c, cat) {
+    if (c.indexOf('2.') === 0) {
+      var parts = c.slice(2).split('.'), rows = [];
+      parts.slice(1).forEach(function (r) {
+        var m = r.match(/^(~?)([A-Za-z0-9_-]{1,200})(?:\*(\d{1,2}))?$/); if (!m) return;
+        var q = Math.max(1, +(m[3] || 1));
+        if (m[1]) rows.push([b64dec(m[2]), '', q, 'other', '']);
+        else if (cat[m[2]]) { var p = cat[m[2]]; rows.push([p[0], p[1], q, p[2], p[3]]); }
+      });
+      if (!rows.length) throw new Error('bad');
+      return { t: parts[0] ? b64dec(parts[0]) : '', i: rows };
+    }
+    var o = JSON.parse(b64dec(c));
     if (!o || o.v !== 1 || !Array.isArray(o.i)) throw new Error('bad');
     return o;
   }
-  var o;
-  try { o = decode(code); } catch (e) {
-    main.innerHTML = '<div class="err"><b>הקישור לא תקין.</b><br>אפשר לבקש ממי ששלח לשלוח את הרשימה שוב.</div><a class="cta get" href="' + PLAY + '">להורדת שופולוגית</a>';
-    return;
-  }
+  function render(o) {
   var items = o.i.slice(0, 80).filter(function (r) { return Array.isArray(r) && typeof r[0] === 'string' && r[0].trim(); });
   document.getElementById('t').textContent = String(o.t || 'רשימת קניות').slice(0, 60);
   document.getElementById('m').textContent = items.length + ' מוצרים';
@@ -87,6 +98,13 @@ input:checked~.nm{text-decoration:line-through;color:var(--muted)}
     var k = e.target.getAttribute('data-k'); if (k == null) return;
     done[k] = e.target.checked; try { localStorage.setItem(key, JSON.stringify(done)); } catch (er) {}
   });
+  }
+  function fail() {
+    main.innerHTML = '<div class="err"><b>הקישור לא תקין.</b><br>אפשר לבקש ממי ששלח לשלוח את הרשימה שוב.</div><a class="cta get" href="' + PLAY + '">להורדת שופולוגית</a>';
+  }
+  function go(cat) { var o; try { o = decode(code, cat); } catch (e) { return fail(); } render(o); }
+  if (code.indexOf('2.') === 0) fetch('catalog.json').then(function (r) { return r.json(); }).then(go, function () { go({}); });
+  else go({});
 })();
 </script>
 </body>
