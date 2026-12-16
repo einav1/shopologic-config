@@ -1,96 +1,96 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "chains": [
   {
    "id": "SHUFERSAL",
    "name": "שופרסל",
-   "updated": "2026-12-15",
-   "count": 8312,
-   "bytes": 533437
+   "updated": "2026-12-16",
+   "count": 8260,
+   "bytes": 527620
   },
   {
    "id": "RAMI_LEVY",
    "name": "רמי לוי",
-   "updated": "2026-12-15",
-   "count": 14062,
-   "bytes": 843211
+   "updated": "2026-12-16",
+   "count": 14052,
+   "bytes": 842580
   },
   {
    "id": "YOHANANOF",
    "name": "יוחננוף",
-   "updated": "2026-12-15",
-   "count": 11911,
-   "bytes": 688089
+   "updated": "2026-12-16",
+   "count": 12813,
+   "bytes": 737248
   },
   {
    "id": "OSHER_AD",
    "name": "אושר עד",
-   "updated": "2026-12-15",
-   "count": 6049,
-   "bytes": 366477
+   "updated": "2026-12-16",
+   "count": 6037,
+   "bytes": 365727
   },
   {
    "id": "TIV_TAAM",
    "name": "טיב טעם",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "count": 25000,
-   "bytes": 1871450
+   "bytes": 1868099
   },
   {
    "id": "KESHET",
    "name": "קשת טעמים",
-   "updated": "2026-12-15",
-   "count": 19564,
-   "bytes": 1144658
+   "updated": "2026-12-16",
+   "count": 19569,
+   "bytes": 1144995
   },
   {
    "id": "SUPER_YUDA",
    "name": "סופר יודה",
-   "updated": "2026-12-15",
-   "count": 8625,
-   "bytes": 515682
+   "updated": "2026-12-16",
+   "count": 8632,
+   "bytes": 516140
   },
   {
    "id": "FRESH_MARKET_AND_SUPER_DOSH",
    "name": "פרשמרקט",
-   "updated": "2026-12-15",
-   "count": 13224,
-   "bytes": 788146
+   "updated": "2026-12-16",
+   "count": 13222,
+   "bytes": 788032
   },
   {
    "id": "STOP_MARKET",
    "name": "סטופ מרקט",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "count": 21625,
-   "bytes": 1309539
+   "bytes": 1309560
   },
   {
    "id": "ZOL_VEBEGADOL",
    "name": "זול ובגדול",
-   "updated": "2026-12-15",
-   "count": 7979,
-   "bytes": 578708
+   "updated": "2026-12-16",
+   "count": 7193,
+   "bytes": 516555
   },
   {
    "id": "KING_STORE",
    "name": "קינג סטור",
-   "updated": "2026-12-15",
-   "count": 2763,
-   "bytes": 213804
+   "updated": "2026-12-16",
+   "count": 3971,
+   "bytes": 308123
   },
   {
    "id": "SHUK_AHIR",
    "name": "שוק העיר",
-   "updated": "2026-12-15",
-   "count": 3968,
-   "bytes": 315975
+   "updated": "2026-12-16",
+   "count": 3944,
+   "bytes": 313798
   },
   {
    "id": "SALACH_DABACH",
    "name": "סאלח דבאח",
-   "updated": "2026-12-15",
-   "count": 21182,
-   "bytes": 1273110
+   "updated": "2026-12-16",
+   "count": 21186,
+   "bytes": 1273312
   }
  ]
 }
