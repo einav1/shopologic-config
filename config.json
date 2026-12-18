@@ -1,4 +1,5 @@
 {
   "placeSearch": "osm",
-  "locationiqKey": ""
+  "locationiqKey": "",
+  "closedTest": true
 }
