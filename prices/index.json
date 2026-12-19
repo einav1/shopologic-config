@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "chains": [
   {
    "id": "SHUFERSAL",
    "name": "שופרסל",
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "count": 7507,
-   "bytes": 481504
+   "bytes": 481471
   },
   {
    "id": "RAMI_LEVY",
    "name": "רמי לוי",
-   "updated": "2026-12-18",
-   "count": 14631,
-   "bytes": 877010
+   "updated": "2026-12-19",
+   "count": 15920,
+   "bytes": 951566
   },
   {
    "id": "YOHANANOF",
@@ -25,9 +25,9 @@
   {
    "id": "OSHER_AD",
    "name": "אושר עד",
-   "updated": "2026-12-18",
-   "count": 7700,
-   "bytes": 465836
+   "updated": "2026-12-19",
+   "count": 7485,
+   "bytes": 453261
   },
   {
    "id": "TIV_TAAM",
@@ -39,23 +39,23 @@
   {
    "id": "KESHET",
    "name": "קשת טעמים",
-   "updated": "2026-12-18",
-   "count": 19566,
-   "bytes": 1144796
+   "updated": "2026-12-19",
+   "count": 11603,
+   "bytes": 678364
   },
   {
    "id": "SUPER_YUDA",
    "name": "סופר יודה",
-   "updated": "2026-12-18",
-   "count": 8628,
-   "bytes": 515882
+   "updated": "2026-12-19",
+   "count": 25000,
+   "bytes": 1470385
   },
   {
    "id": "FRESH_MARKET_AND_SUPER_DOSH",
    "name": "פרשמרקט",
-   "updated": "2026-12-18",
-   "count": 13235,
-   "bytes": 788799
+   "updated": "2026-12-19",
+   "count": 13103,
+   "bytes": 780001
   },
   {
    "id": "STOP_MARKET",
@@ -67,23 +67,23 @@
   {
    "id": "ZOL_VEBEGADOL",
    "name": "זול ובגדול",
-   "updated": "2026-12-18",
-   "count": 7171,
-   "bytes": 514735
+   "updated": "2026-12-19",
+   "count": 7226,
+   "bytes": 518720
   },
   {
    "id": "KING_STORE",
    "name": "קינג סטור",
-   "updated": "2026-12-18",
-   "count": 3965,
-   "bytes": 307469
+   "updated": "2026-12-19",
+   "count": 3982,
+   "bytes": 308999
   },
   {
    "id": "SHUK_AHIR",
    "name": "שוק העיר",
-   "updated": "2026-12-18",
-   "count": 4572,
-   "bytes": 363063
+   "updated": "2026-12-19",
+   "count": 4614,
+   "bytes": 366431
   },
   {
    "id": "SALACH_DABACH",
