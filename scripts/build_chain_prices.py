@@ -39,6 +39,8 @@ CHAINS = {
     'KING_STORE': 'קינג סטור',
     'SHUK_AHIR': 'שוק העיר',
     'SALACH_DABACH': 'סאלח דבאח',
+    'SUPER_PHARM': 'סופר-פארם',
+    'GOOD_PHARM': 'גוד פארם',
 }
 
 
