@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "chains": [
   {
    "id": "SHUFERSAL",
    "name": "שופרסל",
-   "updated": "2026-12-19",
-   "count": 7507,
-   "bytes": 481471
+   "updated": "2026-12-20",
+   "count": 9287,
+   "bytes": 594538
   },
   {
    "id": "RAMI_LEVY",
    "name": "רמי לוי",
-   "updated": "2026-12-19",
-   "count": 15920,
-   "bytes": 951566
+   "updated": "2026-12-20",
+   "count": 16608,
+   "bytes": 991720
   },
   {
    "id": "YOHANANOF",
@@ -25,9 +25,9 @@
   {
    "id": "OSHER_AD",
    "name": "אושר עד",
-   "updated": "2026-12-19",
-   "count": 7485,
-   "bytes": 453261
+   "updated": "2026-12-20",
+   "count": 7351,
+   "bytes": 444806
   },
   {
    "id": "TIV_TAAM",
@@ -39,51 +39,51 @@
   {
    "id": "KESHET",
    "name": "קשת טעמים",
-   "updated": "2026-12-19",
-   "count": 11603,
-   "bytes": 678364
+   "updated": "2026-12-20",
+   "count": 11593,
+   "bytes": 677724
   },
   {
    "id": "SUPER_YUDA",
    "name": "סופר יודה",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "count": 25000,
-   "bytes": 1470385
+   "bytes": 1470296
   },
   {
    "id": "FRESH_MARKET_AND_SUPER_DOSH",
    "name": "פרשמרקט",
-   "updated": "2026-12-19",
-   "count": 13103,
-   "bytes": 780001
+   "updated": "2026-12-20",
+   "count": 12832,
+   "bytes": 763034
   },
   {
    "id": "STOP_MARKET",
    "name": "סטופ מרקט",
-   "updated": "2026-12-18",
-   "count": 21605,
-   "bytes": 1308363
+   "updated": "2026-12-20",
+   "count": 18365,
+   "bytes": 1113941
   },
   {
    "id": "ZOL_VEBEGADOL",
    "name": "זול ובגדול",
-   "updated": "2026-12-19",
-   "count": 7226,
-   "bytes": 518720
+   "updated": "2026-12-20",
+   "count": 7158,
+   "bytes": 513735
   },
   {
    "id": "KING_STORE",
    "name": "קינג סטור",
-   "updated": "2026-12-19",
-   "count": 3982,
-   "bytes": 308999
+   "updated": "2026-12-20",
+   "count": 3989,
+   "bytes": 309481
   },
   {
    "id": "SHUK_AHIR",
    "name": "שוק העיר",
-   "updated": "2026-12-19",
-   "count": 4614,
-   "bytes": 366431
+   "updated": "2026-12-20",
+   "count": 4102,
+   "bytes": 324147
   },
   {
    "id": "SALACH_DABACH",
@@ -91,6 +91,13 @@
    "updated": "2026-12-18",
    "count": 21169,
    "bytes": 1272234
+  },
+  {
+   "id": "GOOD_PHARM",
+   "name": "גוד פארם",
+   "updated": "2026-12-20",
+   "count": 5508,
+   "bytes": 507744
   }
  ]
 }
