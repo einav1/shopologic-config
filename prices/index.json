@@ -16,6 +16,13 @@
    "bytes": 991720
   },
   {
+   "id": "HAZI_HINAM",
+   "name": "חצי חינם",
+   "updated": "2026-12-20",
+   "count": 10450,
+   "bytes": 800907
+  },
+  {
    "id": "YOHANANOF",
    "name": "יוחננוף",
    "updated": "2026-12-18",
@@ -35,6 +42,27 @@
    "updated": "2026-12-18",
    "count": 25000,
    "bytes": 1868001
+  },
+  {
+   "id": "VICTORY_NEW_SOURCE",
+   "name": "ויקטורי",
+   "updated": "2026-12-20",
+   "count": 10714,
+   "bytes": 735132
+  },
+  {
+   "id": "YAYNO_BITAN_AND_CARREFOUR",
+   "name": "יינות ביתן / קרפור",
+   "updated": "2026-12-20",
+   "count": 14181,
+   "bytes": 849428
+  },
+  {
+   "id": "MAHSANI_ASHUK_NEW_SOURCE",
+   "name": "מחסני השוק",
+   "updated": "2026-12-20",
+   "count": 15380,
+   "bytes": 997389
   },
   {
    "id": "KESHET",
@@ -91,6 +119,13 @@
    "updated": "2026-12-18",
    "count": 21169,
    "bytes": 1272234
+  },
+  {
+   "id": "SUPER_PHARM",
+   "name": "סופר-פארם",
+   "updated": "2026-12-20",
+   "count": 10813,
+   "bytes": 896957
   },
   {
    "id": "GOOD_PHARM",
