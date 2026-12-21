@@ -150,6 +150,10 @@ def build_chain(chain: str):
     log(f'{chain}: wrote {len(items)} products')
 
 
+# אותה רשימה כמו BASKET ב-src/data/basket.ts באפליקציה
+BASKET = ['milk3', 'eggsL', 'bread', 'cottage5', 'white5', 'yellow', 'tomato', 'cucumber', 'onion', 'potato', 'banana', 'apple', 'chickbreast', 'rice', 'pasta', 'oil', 'sugar', 'flour', 'coffeeinst', 'toiletpaper', 'dishsoap']
+
+
 def build_index():
     chains = []
     for chain, name in CHAINS.items():
@@ -157,7 +161,10 @@ def build_index():
         if not f.exists():
             continue
         d = json.loads(f.read_text(encoding='utf-8'))
-        chains.append({'id': chain, 'name': name, 'updated': d['updated'], 'count': len(d['items']), 'bytes': f.stat().st_size})
+        cat = d.get('catalog', {})
+        # מחירי סל הבסיס (מדד הסל באפליקציה): כך משווים את כל הרשתות בלי להוריד את הקובץ המלא של כל אחת
+        basket = {k: cat[k] for k in BASKET if cat.get(k)}
+        chains.append({'id': chain, 'name': name, 'updated': d['updated'], 'count': len(d['items']), 'bytes': f.stat().st_size, 'basket': basket})
     OUT.mkdir(exist_ok=True)
     (OUT / 'index.json').write_text(json.dumps({'updated': datetime.date.today().isoformat(), 'chains': chains}, ensure_ascii=False, indent=1), encoding='utf-8')
     log(f'index: {len(chains)} chains')
