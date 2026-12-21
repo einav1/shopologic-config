@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "chains": [
   {
    "id": "SHUFERSAL",
    "name": "שופרסל",
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "count": 9287,
-   "bytes": 594538
+   "bytes": 594549
   },
   {
    "id": "RAMI_LEVY",
@@ -67,9 +67,9 @@
   {
    "id": "KESHET",
    "name": "קשת טעמים",
-   "updated": "2026-12-20",
-   "count": 11593,
-   "bytes": 677724
+   "updated": "2026-12-21",
+   "count": 23178,
+   "bytes": 1357631
   },
   {
    "id": "SUPER_YUDA",
@@ -95,23 +95,23 @@
   {
    "id": "ZOL_VEBEGADOL",
    "name": "זול ובגדול",
-   "updated": "2026-12-20",
-   "count": 7158,
-   "bytes": 513735
+   "updated": "2026-12-21",
+   "count": 7164,
+   "bytes": 514281
   },
   {
    "id": "KING_STORE",
    "name": "קינג סטור",
-   "updated": "2026-12-20",
-   "count": 3989,
-   "bytes": 309481
+   "updated": "2026-12-21",
+   "count": 3987,
+   "bytes": 309124
   },
   {
    "id": "SHUK_AHIR",
    "name": "שוק העיר",
-   "updated": "2026-12-20",
-   "count": 4102,
-   "bytes": 324147
+   "updated": "2026-12-21",
+   "count": 4129,
+   "bytes": 326484
   },
   {
    "id": "SALACH_DABACH",
@@ -130,9 +130,9 @@
   {
    "id": "GOOD_PHARM",
    "name": "גוד פארם",
-   "updated": "2026-12-20",
-   "count": 5508,
-   "bytes": 507744
+   "updated": "2026-12-21",
+   "count": 5520,
+   "bytes": 509004
   }
  ]
 }
