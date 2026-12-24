@@ -9,7 +9,7 @@ gcloud secrets describe prices-github-token >/dev/null 2>&1 || gcloud secrets cr
 printf %s "$TOKEN" | gcloud secrets versions add prices-github-token --data-file=-
 unset TOKEN
 gcloud secrets add-iam-policy-binding prices-github-token --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor >/dev/null
-gcloud run jobs update prices --region "$REGION" --remove-env-vars DRY_RUN --set-secrets GITHUB_TOKEN=prices-github-token:latest
+gcloud run jobs update prices --region "$REGION" --set-env-vars SAVE=1 --set-secrets GITHUB_TOKEN=prices-github-token:latest
 gcloud run jobs add-iam-policy-binding prices --region "$REGION" --member="serviceAccount:$SA" --role=roles/run.invoker >/dev/null
 ARGS=(--location europe-west1 --schedule "40 2 * * *" --time-zone "Asia/Jerusalem" --http-method POST
   --uri "https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/prices:run" --oauth-service-account-email "$SA")

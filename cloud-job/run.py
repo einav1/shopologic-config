@@ -6,7 +6,7 @@
 שומר ב-prices/, וכותב STATUS.md – עמוד מצב קריא. רשת שנכשלה לא מוחקת את המחירים הקודמים שלה.
 
 משתני סביבה:
-  DRY_RUN=1      ניסיון: מוריד ומשווה למחירים הקיימים, בלי לשמור כלום ובלי צורך במפתח
+  SAVE=1         לשמור ב-GitHub. בלי זה – ניסיון בלבד: מוריד ומשווה למחירים הקיימים, בלי לשמור ובלי צורך במפתח
   GITHUB_TOKEN   מפתח עם הרשאת כתיבה למאגר הזה בלבד (מ-Secret Manager)
   CHAINS         רשתות, מופרדות ברווח (ברירת מחדל: חמש הרשתות שחסומות מחו"ל)
 קוד היציאה 1 אם רשת אחת לפחות נכשלה, כדי שהריצה תסומן ככישלון.
@@ -136,9 +136,9 @@ def push(repo: Path, now) -> bool:
 
 
 def main() -> int:
-    dry = os.environ.get('DRY_RUN') == '1'
+    dry = os.environ.get('SAVE') != '1'
     if not dry and not os.environ.get('GITHUB_TOKEN'):
-        log('חסר GITHUB_TOKEN. לניסיון בלי שמירה: DRY_RUN=1')
+        log('חסר GITHUB_TOKEN')
         return 2
     now = datetime.datetime.now(ZoneInfo('Asia/Jerusalem'))
     with tempfile.TemporaryDirectory() as tmp:
