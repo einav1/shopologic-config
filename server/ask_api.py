@@ -10,11 +10,13 @@ SYS = 'סווג את השאלה לעוזר של שופולוגית. החזר JSO
 FAQ_IDS = json.load(open('/opt/shopologic/faq_ids.json'))
 CATS = ['super','cafe','ready','food','clothes','fuel','subs','health','beauty','gifts','toys','edu']
 N = lambda t: {'anyOf': [t, {'type': 'null'}]}
+# סדר השדות כמו בקובץ הלימוד (א-ב), כדי שהמודל יכתוב באותו סדר שלמד
 SCHEMA = {'type':'object','properties':{
+  'amount':N({'type':'number'}),'category':N({'type':'string','enum':CATS}),'faq_id':N({'type':'string','enum':FAQ_IDS}),
   'intent':{'type':'string','enum':['spent','count','remaining','top','precheck','compare','improve','faq','other']},
-  'faq_id':N({'type':'string','enum':FAQ_IDS}),'category':N({'type':'string','enum':CATS}),'merchant':N({'type':'string','maxLength':40}),
-  'online':N({'type':'boolean'}),'period':N({'type':'string','enum':['today','week','prev']}),'amount':N({'type':'number'}),'per':N({'type':'string','enum':['day']})},
-  'required':['intent','faq_id','category','merchant','online','period','amount','per']}
+  'merchant':N({'type':'string','maxLength':40}),'online':N({'type':'boolean'}),'per':N({'type':'string','enum':['day']}),
+  'period':N({'type':'string','enum':['today','week','prev']})},
+  'required':['amount','category','faq_id','intent','merchant','online','per','period']}
 used, lock = {}, threading.Lock()
 day = lambda: time.strftime('%Y-%m-%d')
 
