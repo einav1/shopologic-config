@@ -11,7 +11,8 @@ KEY=~/.ssh/id_rsa.pub
 RIP=$(oci network public-ip list -c "$T" --scope REGION --lifetime RESERVED --query 'data[0].id' --raw-output)
 echo "AD=$AD"; echo "subnet=$SUBNET"; echo "image=$IMG"; echo "reserved ip=$RIP"
 [ -n "$SUBNET" ] && [ -n "$IMG" ] && [ -f "$KEY" ] || { echo "חסר משהו (subnet / image / מפתח). עוצר."; exit 1; }
-SIZES=("4 24" "2 12" "1 6")
+# המכסה החינמית היום: 2 מעבדים ו-12GB בסך הכול. לא לעבור אותה (בחשבון בתשלום זה יחויב)
+SIZES=("2 12" "1 6")
 n=0
 while true; do
   n=$((n+1))
