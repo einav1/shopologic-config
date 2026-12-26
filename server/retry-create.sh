@@ -32,8 +32,9 @@ while true; do
       echo "סיום. כתבי ל-Claude: השרת נוצר."
       exit 0
     fi
+    if echo "$OUT" | grep -q '"status": 429'; then echo "  יותר מדי בקשות – ממתין 15 דקות"; sleep 900; continue; fi
     echo "$OUT" | grep -qi 'capacity' && echo "  אין מקום" || { echo "$OUT" | tail -5; }
-    sleep 20
+    sleep 300
   done
-  sleep 60
+  sleep 60   # בין סבבים
 done
