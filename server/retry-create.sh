@@ -19,7 +19,7 @@ while true; do
   for s in "${SIZES[@]}"; do
     set -- $s
     echo "$(date +%H:%M) ניסיון $n: $1 מעבדים, $2GB"
-    OUT=$(oci compute instance launch -c "$T" --availability-domain "$AD" --display-name shopologic \
+    OUT=$(oci --no-retry compute instance launch -c "$T" --availability-domain "$AD" --display-name shopologic \
       --shape VM.Standard.A1.Flex --shape-config "{\"ocpus\":$1,\"memoryInGBs\":$2}" \
       --image-id "$IMG" --subnet-id "$SUBNET" --assign-public-ip false \
       --ssh-authorized-keys-file "$KEY" --wait-for-state RUNNING --max-wait-seconds 900 2>&1)
