@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "chains": [
   {
    "id": "SHUFERSAL",
@@ -64,9 +64,9 @@
   {
    "id": "HAZI_HINAM",
    "name": "חצי חינם",
-   "updated": "2026-12-30",
-   "count": 10441,
-   "bytes": 802767,
+   "updated": "2026-12-31",
+   "count": 10762,
+   "bytes": 823054,
    "basket": {
     "eggsL": 15.8,
     "bread": 8.38,
@@ -76,8 +76,8 @@
     "tomato": 10.9,
     "cucumber": 9.9,
     "onion": 5.9,
-    "potato": 7.9,
-    "banana": 6.8,
+    "potato": 6.9,
+    "banana": 6.6,
     "apple": 11.9,
     "chickbreast": 42.1,
     "rice": 12.9,
@@ -211,9 +211,9 @@
   {
    "id": "YAYNO_BITAN_AND_CARREFOUR",
    "name": "יינות ביתן / קרפור",
-   "updated": "2026-12-30",
-   "count": 10953,
-   "bytes": 657415,
+   "updated": "2026-12-31",
+   "count": 10935,
+   "bytes": 656242,
    "basket": {
     "eggsL": 18.17,
     "bread": 7.9,
@@ -506,21 +506,21 @@
   {
    "id": "SUPER_PHARM",
    "name": "סופר-פארם",
-   "updated": "2026-12-30",
-   "count": 9293,
-   "bytes": 770853,
+   "updated": "2026-12-31",
+   "count": 11034,
+   "bytes": 915765,
    "basket": {
-    "tomato": 14.4,
+    "tomato": 15.9,
     "cucumber": 13.9,
     "onion": 8.9,
-    "banana": 6.4,
-    "apple": 7.4,
-    "rice": 7.9,
-    "pasta": 10.15,
-    "sugar": 10.0,
+    "banana": 5.9,
+    "apple": 7.15,
+    "rice": 12.9,
+    "pasta": 10.9,
+    "sugar": 7.9,
     "coffeeinst": 43.9,
-    "toiletpaper": 45.9,
-    "dishsoap": 15.4
+    "toiletpaper": 46.9,
+    "dishsoap": 16.9
    }
   },
   {
