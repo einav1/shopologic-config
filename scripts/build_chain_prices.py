@@ -41,6 +41,8 @@ CHAINS = {
     'SALACH_DABACH': 'סאלח דבאח',
     'SUPER_PHARM': 'סופר-פארם',
     'GOOD_PHARM': 'גוד פארם',
+    # BE (של שופרסל): אין לה סורק בספרייה – הסניפים שלה מופיעים בקבצים של שופרסל, ומורידים רק אותם
+    'BE_PHARM': 'BE',
 }
 
 
@@ -87,8 +89,55 @@ def clean_name(name: str) -> str:
     return re.sub(r'\s+', ' ', name.replace('*', ' ').replace('"', '״')).strip()
 
 
+SHUFERSAL_PORTAL = 'https://prices.shufersal.co.il'
+
+
+def _get(url: str) -> bytes:
+    import urllib.request
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def _links(html: str) -> list:
+    import html as H
+    return [H.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', html)]
+
+
+def download_be() -> list:
+    """BE: קובץ הסניפים של שופרסל → סניפי BE → PriceFull של כמה מהם"""
+    base = DUMPS / 'BE_PHARM'
+    base.mkdir(parents=True, exist_ok=True)
+    page = _get(f'{SHUFERSAL_PORTAL}/FileObject/UpdateCategory?catID=5').decode('utf-8', 'ignore')
+    stores_url = next((u for u in _links(page) if 'stores' in u.lower()), None)
+    if not stores_url:
+        log('BE_PHARM: no stores file'); return []
+    xml = unpack(_get(stores_url)).decode('utf-8', 'ignore')
+    ids = []
+    for blk in re.findall(r'<STORE>(.*?)</STORE>', xml, flags=re.S | re.I):
+        f = lambda tag: (re.search(rf'<{tag}>(.*?)</{tag}>', blk, flags=re.S | re.I) or [None, ''])[1].strip()
+        sub, name = f('SUBCHAINNAME'), f('STORENAME')
+        if re.search(r'\bBE\b|בי פארם|^בי ', f'{sub} {name}', flags=re.I):
+            ids.append(f('STOREID'))
+    log(f'BE_PHARM: {len(ids)} stores')
+    out = []
+    for sid in ids[:STORES]:
+        try:
+            pg = _get(f'{SHUFERSAL_PORTAL}/FileObject/UpdateCategory?catID=2&storeId={sid}').decode('utf-8', 'ignore')
+            u = next((x for x in _links(pg) if 'pricefull' in x.lower()), None)
+            if not u:
+                continue
+            dst = base / f'PriceFull_BE_{sid}.gz'
+            dst.write_bytes(_get(u)); out.append(dst)
+        except Exception as e:
+            log(f'  BE store {sid}: {e}')
+    return out
+
+
 def download(chain: str) -> list:
     """מוריד את קבצי PriceFull של הרשת. מחזיר את רשימת הקבצים שירדו"""
+    if chain == 'BE_PHARM':
+        return download_be()
     from il_supermarket_scarper.scrapper_runner import MainScrapperRunner
     base = DUMPS / chain
     runner = MainScrapperRunner(
